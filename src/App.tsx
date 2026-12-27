@@ -136,6 +136,7 @@ export function App() {
           <h2>{t.work}</h2>
           <p className="note">{t.workNote}</p>
           <Projects items={clientWork} lang={lang} className="client" />
+          <p className="more">{t.more}</p>
         </section>
         <section id="projects">
           <h2>{t.personal}</h2>
