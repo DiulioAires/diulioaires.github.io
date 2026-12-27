@@ -80,16 +80,19 @@ function ProfileCard({ lang }: { lang: Lang }) {
 function Projects({ items, lang, className = '' }: { items: typeof projects; lang: Lang; className?: string }) {
   return (
     <div className={`projects ${className}`}>
-      {items.map((p) => (
-        <a className="project" href={p.href} key={p.href}>
+      {items.map((p) => {
+        const content = <>
           {p.image && <div className={`media ${p.kind}`}><img src={p.image} alt={p.alt?.[lang]} loading="lazy" /></div>}
           <div className="project-body">
-            <div className="project-title"><h3>{p.name[lang]}</h3><Icon name="arrow" /></div>
+            <div className="project-title"><h3>{p.name[lang]}</h3>{p.href && <Icon name="arrow" />}</div>
             <p className="project-text">{p.text[lang]}</p>
             <p className="stack">{p.stack}</p>
           </div>
-        </a>
-      ))}
+        </>
+        return p.href
+          ? <a className="project" href={p.href} key={p.name.en}>{content}</a>
+          : <article className="project" key={p.name.en}>{content}</article>
+      })}
     </div>
   )
 }

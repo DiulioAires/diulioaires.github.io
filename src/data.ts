@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'pt'
 type Text = Record<Lang, string>
-type Project = { name: Text; text: Text; stack: string; href: string; image?: string; alt?: Text; kind?: string }
+type Project = { name: Text; text: Text; stack: string; href?: string; image?: string; alt?: Text; kind?: string }
 
 const same = (s: string): Text => ({ en: s, pt: s })
 
@@ -10,7 +10,7 @@ export const ui = {
     lead: 'I build products from the interface down to the infrastructure: web apps with React and Node.js, and desktop tools with Rust and Tauri.',
     cta: 'View my work', place: 'Pelotas, Brazil', photo: 'Diulio Aires by a lake at sunset',
     bio: 'Software Engineering student at Unisenac Pelotas who likes shipping real tools people can install and use.',
-    work: 'Professional work', workNote: 'Delivered with the team at Ponto a Ponto. The support portals require an account, so the links open the sign-in page.',
+    work: 'Professional work', workNote: 'Delivered with the team at Ponto a Ponto. These are internal systems, so only the sign-in screens are shown.',
     personal: 'Personal projects', experience: 'Experience', skills: 'Skills', nav: 'Sections', profile: 'Profile and contact', language: 'Language',
     toDark: 'Switch to dark theme', toLight: 'Switch to light theme',
     job: 'Full Stack Developer, Ponto a Ponto', jobDate: 'April 2026 to present',
@@ -23,7 +23,7 @@ export const ui = {
     lead: 'Construo produtos da interface à infraestrutura: aplicações web com React e Node.js e ferramentas desktop com Rust e Tauri.',
     cta: 'Ver meus trabalhos', place: 'Pelotas, RS', photo: 'Diulio Aires à beira de um lago ao pôr do sol',
     bio: 'Estudante de Engenharia de Software na Unisenac Pelotas que gosta de lançar ferramentas reais, para as pessoas instalarem e usarem.',
-    work: 'Trabalho profissional', workNote: 'Entregas com a equipe da Ponto a Ponto. As centrais de suporte exigem conta, então os links abrem a tela de login.',
+    work: 'Trabalho profissional', workNote: 'Entregas com a equipe da Ponto a Ponto. São sistemas internos, por isso aparecem só as telas de login.',
     personal: 'Projetos pessoais', experience: 'Experiência', skills: 'Habilidades', nav: 'Seções', profile: 'Perfil e contato', language: 'Idioma',
     toDark: 'Mudar para o tema escuro', toLight: 'Mudar para o tema claro',
     job: 'Desenvolvedor Full Stack, Ponto a Ponto', jobDate: 'Abril de 2026 até hoje',
@@ -50,13 +50,13 @@ export const clientWork: Project[] = [
     name: { en: 'Ponto a Ponto service desk', pt: 'Central de Atendimento Ponto a Ponto' }, image: '/suporte-pap.jpg', kind: 'shot',
     alt: { en: 'Sign-in page of the Ponto a Ponto service desk', pt: 'Tela de login da Central de Atendimento Ponto a Ponto' },
     text: { en: 'A service desk that brings support requests and the team’s routine into one place, with email or Zoho sign-in.', pt: 'Central que reúne os atendimentos e organiza a rotina da equipe, com acesso por email ou Zoho.' },
-    stack: 'Next.js, React', href: 'https://suporte.pontoaponto.com/login',
+    stack: 'Next.js, React',
   },
   {
     name: { en: 'Planfer support portal', pt: 'Suporte Planfer' }, image: '/suporte-planfer.jpg', kind: 'shot',
     alt: { en: 'Sign-in page of the Planfer support portal', pt: 'Tela de login do Suporte Planfer' },
     text: { en: 'An internal portal where an agribusiness opens tickets for IT, HR, finance, facilities, fleet, field and purchasing.', pt: 'Portal interno de uma empresa do agro para abrir chamados de TI, RH, Financeiro, Facilities, Frota, Campo e Compras.' },
-    stack: 'Next.js, React', href: 'https://suporte.planfer.com.br/login',
+    stack: 'Next.js, React',
   },
 ]
 
