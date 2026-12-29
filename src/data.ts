@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'pt'
 type Text = Record<Lang, string>
-type Project = { name: Text; text: Text; stack: string; href?: string; image?: string; alt?: Text; kind?: string }
+type Project = { name: Text; text: Text; stack: string; href?: string; image?: string; alt?: Text; kind?: string; featured?: boolean }
 
 const same = (s: string): Text => ({ en: s, pt: s })
 
@@ -37,7 +37,7 @@ export const ui = {
 
 export const facts: { label: Text; text: Text }[] = [
   { label: { en: 'Now', pt: 'Agora' }, text: { en: 'Full Stack Developer at Ponto a Ponto, building web apps, APIs and business automation.', pt: 'Desenvolvedor Full Stack na Ponto a Ponto, criando aplicações web, APIs e automações.' } },
-  { label: { en: 'Latest build', pt: 'Projeto recente' }, text: { en: 'tok.io, a Windows widget that tracks Codex and Claude Code usage limits.', pt: 'tok.io, um widget para Windows que acompanha os limites de uso do Codex e do Claude Code.' } },
+  { label: { en: 'Latest build', pt: 'Projeto recente' }, text: { en: 'Project Outbreak, a zombie extraction shooter for Android, now in closed testing.', pt: 'Project Outbreak, um jogo de tiro e extração com zumbis para Android, em teste fechado.' } },
   { label: { en: 'Availability', pt: 'Disponibilidade' }, text: { en: 'Open to remote roles worldwide, based in Brazil (GMT‑3).', pt: 'Aberto a vagas remotas no Brasil e no exterior (GMT‑3).' } },
 ]
 
@@ -63,6 +63,11 @@ export const clientWork: Project[] = [
 ]
 
 export const projects: Project[] = [
+  {
+    name: same('Project Outbreak'), image: '/project-outbreak.jpg', kind: 'shot', featured: true, alt: { en: 'Project Outbreak cover art with a voxel zombie in the rain', pt: 'Arte do Project Outbreak com um zumbi em voxel na chuva' },
+    text: { en: 'A top-down zombie extraction shooter for Android with a voxel look: raid the city, loot, get out alive and upgrade your hideout. Now in closed testing on Google Play.', pt: 'Jogo de tiro e extração com zumbis para Android, visto de cima e em voxel: entre na cidade, vasculhe, saia vivo e melhore seu abrigo. Em teste fechado na Google Play.' },
+    stack: 'Godot, GDScript, Blender, Android',
+  },
   {
     name: same('Markdex'), image: '/markdex.png', kind: 'logo', alt: { en: 'Markdex logo', pt: 'Logo do Markdex' },
     text: { en: 'An offline-first desktop app for Markdown projects, with tabbed editing, live preview, a command palette and autosave. Built with friends.', pt: 'Aplicativo desktop offline para projetos em Markdown, com abas, prévia ao vivo, paleta de comandos e salvamento automático. Feito com amigos.' },

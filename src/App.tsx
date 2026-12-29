@@ -81,6 +81,7 @@ function Projects({ items, lang, className = '' }: { items: typeof projects; lan
   return (
     <div className={`projects ${className}`}>
       {items.map((p) => {
+        const cls = p.featured ? 'project featured' : 'project'
         const content = <>
           {p.image && <div className={`media ${p.kind}`}><img src={p.image} alt={p.alt?.[lang]} loading="lazy" /></div>}
           <div className="project-body">
@@ -90,8 +91,8 @@ function Projects({ items, lang, className = '' }: { items: typeof projects; lan
           </div>
         </>
         return p.href
-          ? <a className="project" href={p.href} key={p.name.en}>{content}</a>
-          : <article className="project" key={p.name.en}>{content}</article>
+          ? <a className={cls} href={p.href} key={p.name.en}>{content}</a>
+          : <article className={cls} key={p.name.en}>{content}</article>
       })}
     </div>
   )
